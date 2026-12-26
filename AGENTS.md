@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project conventions
+
+- React component files are `PascalCase.tsx` (`AuthForm.tsx`); hooks and utilities stay camelCase. Why: one naming scheme keeps components findable. Route files and `src/components/ui` keep their framework names.
+- Never put real-looking emails, names or addresses in code, copy or test data; use `user@example.com`. Why: git history is permanent.
+- Read data that spans two or more tables through a database function (RPC), not a client-side join, and reuse an existing function before adding one. Why: row-level security empties client joins without an error.
+- Schema changes go through migrations only. Why: the project must be reproducible from the repo.
+- Accounts use the built-in auth users only until a milestone asks for app tables. Why: the owner adds tables milestone by milestone.
