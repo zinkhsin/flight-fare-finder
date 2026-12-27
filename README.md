@@ -22,3 +22,12 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploying
+
+This is a static Vite + React single-page app. `npm run build` writes it to `dist/`.
+
+`vercel.json` configures the build and serves `index.html` for paths such as `/app`, so React
+Router can handle them. The build needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`,
+which are public values and are set in `.env`. Everything in the build is public, so never add a
+secret to a `VITE_` variable.

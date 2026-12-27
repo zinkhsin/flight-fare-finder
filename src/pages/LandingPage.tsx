@@ -1,30 +1,15 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
 import { BellRing, CalendarX2, Radar, type LucideIcon } from "lucide-react";
+import { Link } from "react-router";
 
 import { BrandMark } from "@/components/BrandMark";
 import { FadeIn } from "@/components/FadeIn";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { useSessionUser } from "@/hooks/useSessionUser";
 
 const TITLE = "Flight Price Notifier 機票降價通知";
 const DESCRIPTION =
   "設定航線與目標價，機票降價就通知你。持續監控台北出發的熱門航線，低於目標價就寄 email 提醒。";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: LandingPage,
-});
 
 interface Feature {
   icon: LucideIcon;
@@ -54,7 +39,8 @@ const FEATURES: Feature[] = [
   },
 ];
 
-function LandingPage() {
+export function LandingPage() {
+  usePageMeta({ title: TITLE, description: DESCRIPTION });
   const sessionUser = useSessionUser();
 
   return (

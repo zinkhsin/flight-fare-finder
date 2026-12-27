@@ -31,7 +31,8 @@ use the editor.
 
 ## Project conventions
 
-- React component files are `PascalCase.tsx` (`AuthForm.tsx`); hooks and utilities stay camelCase. Why: one naming scheme keeps components findable. Route files and `src/components/ui` keep their framework names.
+- React component files are `PascalCase.tsx` (`AuthForm.tsx`); hooks and utilities stay camelCase. Why: one naming scheme keeps components findable. `src/components/ui` keeps its framework names.
+- This is a static single-page app: pages live in `src/pages` and routes in `src/router.tsx`. Why: there is no server, so secrets and server code cannot live here.
 - Never put real-looking emails, names or addresses in code, copy or test data; use `user@example.com`. Why: git history is permanent.
 - Read data that spans two or more tables through a database function (RPC), not a client-side join, and reuse an existing function before adding one. Why: row-level security empties client joins without an error.
 - Schema changes go through migrations only. Why: the project must be reproducible from the repo.

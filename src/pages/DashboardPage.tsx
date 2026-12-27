@@ -1,25 +1,21 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { LogOut, Radar } from "lucide-react";
 import { useState } from "react";
+import { useNavigate, useOutletContext } from "react-router";
 
 import { BrandMark } from "@/components/BrandMark";
+import type { AuthenticatedContext } from "@/components/AuthenticatedLayout";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/_authenticated/app")({
-  head: () => ({
-    meta: [
-      { title: "Dashboard — Flight Price Notifier" },
-      { name: "description", content: "你的航線追蹤儀表板。" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
-  component: AppShell,
-});
-
-function AppShell() {
-  const { user } = Route.useRouteContext();
+export function DashboardPage() {
+  usePageMeta({
+    title: "Dashboard — Flight Price Notifier",
+    description: "你的航線追蹤儀表板。",
+    noindex: true,
+  });
+  const { user } = useOutletContext<AuthenticatedContext>();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [signingOut, setSigningOut] = useState(false);
@@ -29,12 +25,15 @@ function AppShell() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
+    await navigate("/auth", { replace: true });
   }
 
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
-      <div className="bg-glow pointer-events-none absolute inset-x-0 top-0 h-96" aria-hidden="true" />
+      <div
+        className="bg-glow pointer-events-none absolute inset-x-0 top-0 h-96"
+        aria-hidden="true"
+      />
       <header className="relative border-b border-border">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4">
           <BrandMark />

@@ -1,18 +1,39 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
+import { createBrowserRouter, redirect, type RouteObject } from "react-router";
 
-export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
-  const queryClient = new QueryClient();
+import { AuthenticatedLayout, type AuthenticatedContext } from "@/components/AuthenticatedLayout";
+import { RootLayout } from "@/components/RootLayout";
+import { supabase } from "@/integrations/supabase/client";
+import { DashboardPage } from "@/pages/DashboardPage";
+import { ErrorPage } from "@/pages/ErrorPage";
+import { LandingPage } from "@/pages/LandingPage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
+import { SignInPage } from "@/pages/SignInPage";
+import { SignUpPage } from "@/pages/SignUpPage";
 
-  const router = createRouter({
-    routeTree,
-    context: { queryClient },
-    scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
-    defaultPreloadStaleTime: 0,
-  });
+// Gate for every signed-in page. Runs again whenever the auth listener revalidates.
+async function requireUser(): Promise<AuthenticatedContext> {
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) throw redirect("/auth");
+  return { user: data.user };
+}
 
-  return router;
-};
+export const routes: RouteObject[] = [
+  {
+    element: <RootLayout />,
+    errorElement: <ErrorPage />,
+    hydrateFallbackElement: <></>,
+    children: [
+      { index: true, element: <LandingPage /> },
+      { path: "auth", element: <SignInPage /> },
+      { path: "signup", element: <SignUpPage /> },
+      {
+        loader: requireUser,
+        element: <AuthenticatedLayout />,
+        children: [{ path: "app", element: <DashboardPage /> }],
+      },
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+];
+
+export const createAppRouter = () => createBrowserRouter(routes);

@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Link, Navigate, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { Link, Navigate, useNavigate } from "react-router";
 
 import { BrandMark } from "@/components/BrandMark";
 import { Button } from "@/components/ui/button";
@@ -68,7 +68,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         return;
       }
       await queryClient.invalidateQueries({ queryKey: SESSION_USER_KEY });
-      await navigate({ to: "/app" });
+      await navigate("/app");
     } finally {
       setBusy(false);
     }
